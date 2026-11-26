@@ -1,0 +1,112 @@
+
+/* GALAXY BACKGROUND */
+
+body {
+    background:
+        radial-gradient(ellipse at 20% 20%, #24104d 0%, transparent 45%),
+        radial-gradient(ellipse at 80% 60%, #160b38 0%, transparent 50%),
+        linear-gradient(135deg, #050014, #10052c, #030014);
+
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+/* STAR CANVAS */
+
+#stars {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* FLOATING GLOW */
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.profile-icon,
+.star-card span {
+    animation: floating 3s ease-in-out infinite;
+}
+
+/* GLOWING HEADINGS */
+
+.section-title,
+.hero h1 {
+    text-shadow:
+        0 0 10px #a855f7,
+        0 0 25px #7e22ce;
+}
+
+/* SHOOTING STAR */
+
+.shooting-star {
+    position: fixed;
+    top: 10%;
+    left: 100%;
+    width: 120px;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        white
+    );
+
+    transform: rotate(-35deg);
+    animation: shooting 4s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes shooting {
+    0% {
+        transform: translate(0, 0) rotate(-35deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-120vw, 70vh) rotate(-35deg);
+        opacity: 0;
+    }
+}
+
+/* SMOOTH SCROLL */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* GLASS EFFECT */
+
+.card,
+.content-box {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* STAR CARD GLOW */
+
+.star-card {
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.15);
+}
+
+.star-card:hover {
+    box-shadow:
+        0 0 15px #a855f7,
+        0 0 35px rgba(168, 85, 247, 0.4);
+}
